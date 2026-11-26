@@ -6,7 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../utils/app_theme.dart';
 
 Future<void> main() async {
-  //Initialise supabase
+  //Initialise supabase 
   WidgetsFlutterBinding.ensureInitialized();
   await Supabase.initialize(
     url: 'https://renyxvwnwsdxglwducpf.supabase.co',
