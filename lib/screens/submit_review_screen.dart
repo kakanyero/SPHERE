@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import '../services/review_service.dart';
 // TODO: add to pubspec.yaml -> image_picker: ^1.x
 import 'package:image_picker/image_picker.dart';
 
@@ -85,12 +86,21 @@ class _SubmitReviewScreenState extends State<SubmitReviewScreen> {
       mediaFiles: _mediaFiles,
     );
 
-    // TODO: send `submission` to your backend / review repository here.
-    await Future.delayed(const Duration(milliseconds: 600)); // simulated latency
-
-    if (!mounted) return;
-    setState(() => _isSubmitting = false);
-    Navigator.of(context).pop(submission);
+    try {
+  await ReviewService.instance.submit(
+    productId: widget.productId,
+    rating: _rating,
+    comment: _commentController.text.trim(),
+    mediaFiles: _mediaFiles,
+  );
+} catch (e) {
+  if (!mounted) return;
+  setState(() => _isSubmitting = false);
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text('Could not submit review: $e')),
+  );
+  return;
+}
   }
 
   @override
