@@ -33,7 +33,7 @@ dependencies:
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
+  cupertino_icons: ^2.0.0
   get_it: ^9.2.1
   dio: ^5.9.2
   riverpod: ^3.2.1
@@ -45,8 +45,9 @@ dependencies:
   google_maps_flutter: ^2.18.0  # address_map_screen.dart
   image_picker: ^1.2.3           # submit_review_screen.dart
   share_plus: ^13.3.0           # invite_friend_screen.dart
-  google_fonts: ^8.2.1
-  supabase_flutter: ^2.0.0
+  google_fonts: ^9.0.0
+  geocoding: ^5.0.0
+  supabase_flutter: ^2.18.3
 
 
 dev_dependencies:
