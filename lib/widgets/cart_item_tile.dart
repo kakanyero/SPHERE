@@ -18,6 +18,38 @@ class CartItemTile extends StatelessWidget {
     required this.onRemove,
   });
 
+  /// Works for both bundled assets and http image URLs from the database.
+  Widget _thumbnail(String path) {
+    const fallback = Icon(
+      Icons.image_outlined,
+      color: AppColors.dotInactive,
+    );
+
+    if (path.startsWith('http')) {
+      return Image.network(
+        path,
+        fit: BoxFit.contain,
+        loadingBuilder: (context, child, progress) {
+          if (progress == null) return child;
+          return const Center(
+            child: SizedBox(
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+          );
+        },
+        errorBuilder: (context, error, stackTrace) => fallback,
+      );
+    }
+
+    return Image.asset(
+      path,
+      fit: BoxFit.contain,
+      errorBuilder: (context, error, stackTrace) => fallback,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final variant = [item.selectedColor, item.selectedSize]
@@ -41,14 +73,7 @@ class CartItemTile extends StatelessWidget {
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Image.asset(
-              item.product.image,
-              fit: BoxFit.contain,
-              errorBuilder: (context, error, stackTrace) => const Icon(
-                Icons.image_outlined,
-                color: AppColors.dotInactive,
-              ),
-            ),
+            child: _thumbnail(item.product.image),
           ),
           const SizedBox(width: 12),
           Expanded(
