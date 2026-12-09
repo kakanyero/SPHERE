@@ -47,7 +47,7 @@ dependencies:
   share_plus: ^13.3.0           # invite_friend_screen.dart
   google_fonts: ^9.0.0
   geocoding: ^5.0.0
-  supabase_flutter: ^2.18.3
+  supabase_flutter: ^2.18.4
 
 
 dev_dependencies:
